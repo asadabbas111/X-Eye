@@ -1,0 +1,159 @@
+X-EYE INSTALLATION GUIDE AND COPYABLE SETUP PROMPTS
+=================================================
+
+This download contains the application source, trained runtime models, browser
+assets, dependency lists and synthetic tests. It contains no private case files,
+accounts, keys, reports or presentations. You create your own local workspace.
+
+The software needs Python packages and, for disk images, external Linux tools.
+Those tools are installed during setup, not copied from another user's PC.
+Internet access is needed during installation. Local AI analysis needs no API.
+Training datasets are optional and are not required to use the included models.
+
+OPTION A - WINDOWS NATIVE
+-------------------------
+1. Install Git and Python 3.12 (64 bit).
+2. Clone this repository or download its ZIP from GitHub and extract it.
+   Use a short local folder such as C:\Projects\X-Eye to avoid Windows path
+   length limits in external tools and deeply nested processing files.
+3. Open PowerShell in the folder containing this file.
+4. Run:
+
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\Setup-XEye.ps1
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\Start-XEye.ps1
+
+5. Open http://127.0.0.1:8000/
+6. On YOUR computer, read .xeye-local\access.json for the generated login.
+   Keep this file private. Do not paste the password into public issues or chat.
+7. Create a case, upload an authorized file, wait for extraction, then use AI.
+
+If py is unavailable, supply the installed Python 3.12 executable:
+   .\Setup-XEye.ps1 -Python "C:\path\to\Python312\python.exe"
+
+Stop:
+   .\Start-XEye.ps1 -Stop
+Restart:
+   .\Start-XEye.ps1 -Restart
+Different port or data folder:
+   .\Start-XEye.ps1 -Port 8002 -LocalHome "D:\Private-XEye-Data"
+
+Keep every worker running. The launcher starts the web server, evidence worker,
+AI worker, internal correlation worker and public index watcher together.
+The launcher starts with no real cases and no shared password. It generates a
+local encryption key. Back up the key together with the case data securely.
+
+Native Windows supports the parsers available in that environment. For .dd
+disk images and the complete Linux toolchain use Option B. Process minidumps
+are Windows user-mode .dmp/.mdmp files, not arbitrary full memory images.
+
+OPTION B - DOCKER LINUX TOOLCHAIN (RECOMMENDED FOR .DD AND OCR)
+------------------------------------------------------------
+1. Install Docker Engine + Compose on Linux, or Docker Desktop on Windows/macOS.
+   On Windows choose Linux containers and enable the WSL 2 backend.
+2. Open a terminal in this project folder.
+3. Run:
+
+   docker compose up --build -d
+   docker compose ps
+   docker compose logs --tail=50 init api evidence ai
+
+   The first build can take several minutes. The Linux image installs the disk
+   parsers, Sleuth Kit, archive tools and Tesseract English OCR.
+4. Once api is healthy, read YOUR generated login locally:
+
+   docker compose exec api cat /data/access.json
+
+5. Open http://127.0.0.1:8000/ and sign in.
+6. Create a case in Case Library, then use Evidence Vault to ingest evidence.
+7. Wait until extraction completes before requesting AI analysis or a summary.
+8. Check source locations and warnings, then export your own case report.
+
+Stop without deleting cases:
+   docker compose stop
+Start again:
+   docker compose up -d
+
+Do not run docker compose down -v unless you intend to DELETE all local cases,
+account information and encryption keys in the named volume.
+
+The Compose installation uses a separate data store from the Windows launcher.
+Use one installation on port 8000 at a time. Map a different loopback host port
+in docker-compose.yml if you need both. Do not expose the service publicly.
+
+Default Compose upload limit: 8 GiB per file. Image analysis still has time,
+expansion and output limits. Increase settings only after checking free space
+and RAM. Large images need room for the source, vault and parser scratch copies.
+Unsupported file systems, encrypted data and scan limits reduce coverage.
+
+OCR
+---
+The container includes English OCR. Native Windows can use an installed
+Tesseract executable on PATH, or XEYE_TESSERACT set to its executable path.
+For an optional Python binding install requirements-ocr.txt and provide the
+Tesseract language directory in XEYE_TESSDATA. Extra languages require their
+own traineddata files. OCR can misread text. Always verify important excerpts.
+
+MODEL VERIFICATION AND TESTS
+----------------------------
+Native Windows:
+   .\.venv\Scripts\python.exe -m xeye_ai verify-models
+   .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+   .\.venv\Scripts\python.exe -m pytest -q
+
+Container:
+   docker compose exec api python -m xeye_ai verify-models
+
+The model registry validates payload hashes. Optional parser integrations can
+skip tests when a required system tool is unavailable. Read the test summary.
+Never use your original evidence as a test fixture.
+
+PROMPTS TO GIVE A CODING ASSISTANT
+---------------------------------
+Copy ONE prompt suited to your machine. Replace folder placeholders locally.
+Do not include passwords, private evidence or tokens in the prompt.
+
+PROMPT 1 - WINDOWS SETUP
+"Set up this X-Eye repository on my Windows computer. Read README.md and
+INSTALL_GUIDE.txt first. Verify Python 3.12, then run Setup-XEye.ps1 and
+Start-XEye.ps1. Keep the server on 127.0.0.1. Use a new private local workspace.
+Verify /api/health and all six registered model payloads. Tell me where I can
+read my locally generated login, without printing the password in chat.
+Do not upload my case data or modify any original evidence."
+
+PROMPT 2 - .DD AND OCR SETUP
+"Set up this X-Eye repository with its Linux Docker Compose toolchain so I can
+analyze authorized .dd images and use English OCR. Verify Docker and Compose,
+build the provided image and start all services. Check init completion, API
+health, the evidence worker, AI worker and model registry. Check the installed
+disk and OCR tools. Keep port 8000 bound to loopback. Do not delete existing
+volumes, cases or keys. Explain any unavailable optional parser honestly."
+
+PROMPT 3 - FIRST SYNTHETIC TEST
+"Verify my X-Eye installation with a NEW synthetic case and a small text file
+you create for testing. Use the dashboard workflow, wait for extraction, run
+AI analysis and summary, inspect source references, then export a test report.
+Use no paid API. Keep my real cases and original evidence untouched. Report
+actual pass/fail results and selection or coverage limits."
+
+PROMPT 4 - TROUBLESHOOT
+"Troubleshoot my X-Eye setup using the provided documentation. Check the exact
+Python interpreter, installed dependencies, model hashes, free disk space,
+loopback port, worker logs and configured data paths. Redact credentials and
+case content from your output. Keep existing cases, vault keys and source
+evidence safe. Explain the cause before changing configuration."
+
+PROMPT 5 - OPTIONAL RETRAINING
+"Help me reproduce X-Eye training using PHASE3.md, TRAINING_SOURCES.json and
+the notebooks. Download only the pinned public training sources under their
+licenses into a separate training-inputs folder. Preserve the shipped models.
+Train a separate bundle and evaluate it on the documented held-out sets.
+Report each task's actual metrics and small-dataset limitations separately.
+Do not use private evidence or claim one overall model accuracy."
+
+PRIVACY CHECK BEFORE SHARING YOUR OWN COPY
+-----------------------------------------
+Run: python deploy/release_check.py .
+Review git status and the staged filenames before any push. Keep .xeye-local,
+databases, keys, access.json, private reports, evidence and training-inputs out
+of source control. A .gitignore does not remove files already tracked by Git.
+Use GitHub secret scanning or an independent local scanner as an extra check.

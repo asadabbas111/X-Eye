@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X-Eye Local API</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header><a href="/">X-Eye workbench</a></header>
+  <main>
+    <section>
+      <h1>Local API</h1>
+      <p>Use the <a href="/openapi.json">OpenAPI specification</a> with a local HTTP client.</p>
+      <p>Authenticate through <code>POST /api/session</code> and send the returned token as a bearer credential.</p>
+      <ul>
+        <li>Queue case analysis through <code>POST /api/cases/{case_id}/ai</code>.</li>
+        <li>Read progress and results through <code>GET /api/ai/runs/{run_id}</code>.</li>
+        <li>Record investigator relevance feedback through <code>PUT /api/ai/runs/{run_id}/feedback</code>.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

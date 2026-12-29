@@ -1,0 +1,10 @@
+{
+  "version": "correlation-signals-v2",
+  "threshold": 55,
+  "weights": {"exact": 0.53, "domain": 0.18, "username": 0.13, "file": 0.38, "semantic": 0.23, "topic": 0.54, "ttp": 0.24, "time": 0.11, "geo": 0.13},
+  "benign": {
+    "ip": ["8.8.8.8", "8.8.4.4", "1.1.1.1", "1.0.0.1", "9.9.9.9", "208.67.222.222", "2001:4860:4860::8888"],
+    "domain": ["google.com", "microsoft.com", "windows.com", "amazonaws.com", "cloudflare.com", "github.com", "example.com", "example.org", "example.net", "localhost"],
+    "username": ["root", "admin", "administrator", "user", "system", "guest", "ubuntu", "anonymous", "service"]
+  }
+}

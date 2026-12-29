@@ -1,0 +1,1 @@
+Synthetic control case. An examiner confirmed a routine maintenance window for a file server. This note mentions 8.8.8.8 as a common recursive resolver.

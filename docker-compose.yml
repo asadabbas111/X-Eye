@@ -1,0 +1,65 @@
+name: xeye
+x-common: &common
+  build: .
+  environment: &workspace
+    XEYE_LOCAL_HOME: /data
+    XEYE_DATA_DIR: /data/data
+    XEYE_PUBLIC_DIR: /data/public
+    XEYE_VAULT_KEY_FILE: /data/vault-key
+    XEYE_REQUIRE_ENCRYPTION: "1"
+    XEYE_LOCAL_SEED_CASES: "0"
+    XEYE_RESEARCH_LIVE: "0"
+    XEYE_OFFLINE: "1"
+    XEYE_DEFAULT_TIMEZONE: UTC
+    XEYE_ALLOWED_ORIGINS: http://127.0.0.1:8000,http://localhost:8000
+    OPENBLAS_NUM_THREADS: "1"
+    OMP_NUM_THREADS: "1"
+    MKL_NUM_THREADS: "1"
+    XEYE_AI_THREADS: "1"
+    # Bounded defaults. Raise explicitly for images larger than 8 GiB.
+    XEYE_MAX_UPLOAD: "8589934592"
+    XEYE_MAX_REQUEST_BYTES: "8590983168"
+    XEYE_PARSE_TIMEOUT: "3600"
+  volumes: [xeye_data:/data]
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  read_only: true
+  tmpfs: [/tmp:size=256m,noexec,nosuid]
+services:
+  init:
+    <<: *common
+    command: python -B -m deploy.initialize
+  api:
+    <<: *common
+    command: uvicorn xeye.api:app --host 0.0.0.0 --port 8000
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      init: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+  evidence:
+    <<: *common
+    command: python -B -m xeye worker
+    depends_on:
+      api: {condition: service_healthy}
+  ai:
+    <<: *common
+    command: python -B -m xeye_ai worker
+    depends_on:
+      api: {condition: service_healthy}
+  graph:
+    <<: *common
+    command: python -B -m xeye_graph worker
+    depends_on:
+      api: {condition: service_healthy}
+  index:
+    <<: *common
+    command: python -B -m xeye_research index --watch
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  xeye_data:

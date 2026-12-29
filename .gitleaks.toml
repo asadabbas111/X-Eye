@@ -1,0 +1,9 @@
+title = "X-Eye publication secret scan"
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Reviewed SHA-256 integrity digests for the registered tokenizer payloads"
+paths = ['''(^|/)models/registry\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"(?:encoder|ner)/tokenizer\.json": "[a-f0-9]{64}",?\s*$''']

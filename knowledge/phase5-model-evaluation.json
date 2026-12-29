@@ -1,0 +1,154 @@
+{
+  "model_version": "4a45da1cf6d366e3",
+  "threshold": 55,
+  "results": {
+    "validation/combined": {
+      "learned": {
+        "pairs": 156,
+        "true_positive": 57,
+        "false_positive": 0,
+        "true_negative": 90,
+        "false_negative": 9,
+        "precision": 1.0,
+        "recall": 0.8636363636363636,
+        "false_link_rate": 0.0,
+        "roc_auc": 0.9234848484848485
+      },
+      "baseline": {
+        "pairs": 156,
+        "true_positive": 57,
+        "false_positive": 11,
+        "true_negative": 79,
+        "false_negative": 9,
+        "precision": 0.8382352941176471,
+        "recall": 0.8636363636363636,
+        "false_link_rate": 0.12222222222222222,
+        "roc_auc": 0.9216329966329966
+      }
+    },
+    "validation/synthetic": {
+      "learned": {
+        "pairs": 150,
+        "true_positive": 56,
+        "false_positive": 0,
+        "true_negative": 86,
+        "false_negative": 8,
+        "precision": 1.0,
+        "recall": 0.875,
+        "false_link_rate": 0.0,
+        "roc_auc": 0.9295058139534884
+      },
+      "baseline": {
+        "pairs": 150,
+        "true_positive": 56,
+        "false_positive": 11,
+        "true_negative": 75,
+        "false_negative": 8,
+        "precision": 0.835820895522388,
+        "recall": 0.875,
+        "false_link_rate": 0.12790697674418605,
+        "roc_auc": 0.9295058139534884
+      }
+    },
+    "validation/public": {
+      "learned": {
+        "pairs": 6,
+        "true_positive": 1,
+        "false_positive": 0,
+        "true_negative": 4,
+        "false_negative": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "false_link_rate": 0.0,
+        "roc_auc": 0.75
+      },
+      "baseline": {
+        "pairs": 6,
+        "true_positive": 1,
+        "false_positive": 0,
+        "true_negative": 4,
+        "false_negative": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "false_link_rate": 0.0,
+        "roc_auc": 0.75
+      }
+    },
+    "test/combined": {
+      "learned": {
+        "pairs": 230,
+        "true_positive": 85,
+        "false_positive": 0,
+        "true_negative": 132,
+        "false_negative": 13,
+        "precision": 1.0,
+        "recall": 0.8673469387755102,
+        "false_link_rate": 0.0,
+        "roc_auc": 0.9256338899196042
+      },
+      "baseline": {
+        "pairs": 230,
+        "true_positive": 85,
+        "false_positive": 16,
+        "true_negative": 116,
+        "false_negative": 13,
+        "precision": 0.8415841584158416,
+        "recall": 0.8673469387755102,
+        "false_link_rate": 0.12121212121212122,
+        "roc_auc": 0.9243970315398887
+      }
+    },
+    "test/synthetic": {
+      "learned": {
+        "pairs": 224,
+        "true_positive": 84,
+        "false_positive": 0,
+        "true_negative": 128,
+        "false_negative": 12,
+        "precision": 1.0,
+        "recall": 0.875,
+        "false_link_rate": 0.0,
+        "roc_auc": 0.9296875
+      },
+      "baseline": {
+        "pairs": 224,
+        "true_positive": 84,
+        "false_positive": 16,
+        "true_negative": 112,
+        "false_negative": 12,
+        "precision": 0.84,
+        "recall": 0.875,
+        "false_link_rate": 0.125,
+        "roc_auc": 0.9296875
+      }
+    },
+    "test/public": {
+      "learned": {
+        "pairs": 6,
+        "true_positive": 1,
+        "false_positive": 0,
+        "true_negative": 4,
+        "false_negative": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "false_link_rate": 0.0,
+        "roc_auc": 0.75
+      },
+      "baseline": {
+        "pairs": 6,
+        "true_positive": 1,
+        "false_positive": 0,
+        "true_negative": 4,
+        "false_negative": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "false_link_rate": 0.0,
+        "roc_auc": 0.75
+      }
+    }
+  },
+  "training_sources": {
+    "synthetic": 560,
+    "public": 6
+  }
+}

@@ -1,0 +1,1 @@
+Synthetic exercise based on publicly reported developments. The United States and United Kingdom coordinated a disruption of LockBit ransomware. The case materials describe investigators taking control of the group's websites and server infrastructure used for extortion and network encryption. This exercise summarizes a public announcement for training.

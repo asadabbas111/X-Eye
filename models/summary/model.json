@@ -1,0 +1,25 @@
+{
+  "coefficients": {
+    "has_time": 0.49372716509397047,
+    "length": 0.08090319597236612,
+    "observation": 0.00018984416028159775,
+    "relevance": 1.301476456361775,
+    "salience": 0.6592477035606259
+  },
+  "features": [
+    "relevance",
+    "observation",
+    "has_time",
+    "salience",
+    "length"
+  ],
+  "intercept": -0.7949117583410805,
+  "means": {
+    "has_time": 0.15384615384615385,
+    "length": 0.15692307692307692,
+    "observation": 1.0,
+    "relevance": 0.4653846153846154,
+    "salience": 0.23076923076923078
+  },
+  "threshold": 0.49001737103954907
+}

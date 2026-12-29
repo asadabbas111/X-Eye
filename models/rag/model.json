@@ -1,0 +1,22 @@
+{
+  "coefficients": {
+    "coverage": 1.9538344616088223,
+    "exact_anchor": 0.0003540720061009091,
+    "semantic": 1.208120493276411
+  },
+  "features": [
+    "semantic",
+    "coverage",
+    "exact_anchor"
+  ],
+  "intercept": -1.9720968082053418,
+  "means": {
+    "coverage": 0.4859375,
+    "exact_anchor": 1.0,
+    "semantic": 0.5679628262296319
+  },
+  "min_coverage": 0.29,
+  "min_margin": 0.045,
+  "min_similarity": 0.34,
+  "threshold": 0.64
+}

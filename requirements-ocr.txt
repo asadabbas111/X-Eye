@@ -1,0 +1,2 @@
+# Optional binding when Tesseract CLI is unavailable. Language data is also required.
+tesserocr>=2.12,<3

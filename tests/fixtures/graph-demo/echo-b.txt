@@ -1,0 +1,4 @@
+Synthetic exercise B. An examiner reviewed the encrypted backup transfer from the fictional MeridianEcho ransomware scenario. This file is training material.
+File SHA-256: 161dc540fb23e15916f86eca56239fd8dcf0007cbf0923ee8b38e1a58a01af90
+File SHA-256: aeb280d4fe5e724c05c55e195ec25a6ac544e59f15f06f1ce3aa87de2720ab54
+Observed date 2026-01-13. Reported country=GB. Synthetic technique annotation: T1486.

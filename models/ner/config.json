@@ -1,0 +1,14 @@
+{
+  "label_thresholds": {
+    "ATTACK_TECHNIQUE": 0.48,
+    "LOCATION": 0.22,
+    "MALWARE": 0.6,
+    "ORG": 0.22,
+    "PERSON": 0.22,
+    "THREAT_ACTOR": 0.22,
+    "TOOL": 0.22,
+    "VULNERABILITY": 0.85
+  },
+  "max_tokens": 96,
+  "profile": "int8"
+}

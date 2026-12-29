@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X-Eye | Investigation Platform</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/original-theme.css">
+  <link rel="stylesheet" href="/static/shell.css">
+  <link rel="stylesheet" href="/static/analysis.css">
+  <script src="/static/app.js" defer></script>
+  <script src="/static/analysis.js" defer></script>
+  <script src="/static/research.js" defer></script>
+  <script src="/static/workspace-inventory.js" defer></script>
+  <script src="/static/collaboration.js" defer></script>
+  <script src="/static/shell.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="/static/x-eye-logo.png" alt="" width="44" height="44">
+    <strong>X-Eye</strong>
+    <span>Evidence Workbench</span>
+    <button id="logout" type="button" hidden>Sign out</button>
+  </header>
+  <main>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="login-panel">
+      <h1>Sign in</h1>
+      <form id="login">
+        <label>Username<input name="username" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <label>TOTP code, if enabled<input name="code" inputmode="numeric" maxlength="6"></label>
+        <button>Sign in</button>
+      </form>
+    </section>
+    <div id="workspace" hidden>
+      <section id="collaboration"><h1>Case management</h1><button id="refresh-dashboard">Refresh dashboard</button><div id="case-dashboard"></div><div id="case-manager"></div></section>
+      <section aria-labelledby="research-title">
+        <h1 id="research-title">Public case research</h1>
+        <form id="research-search" class="inline">
+          <label>Case name, organization, or incident<input name="query" required minlength="3" maxlength="850"
+            placeholder="File transfer breach involving MOVEit"></label>
+          <label class="check-label"><input type="checkbox" name="references"> Include vulnerability and technique references</label>
+          <button>Search public cases</button>
+        </form>
+        <p id="research-status" role="status" aria-live="polite"></p>
+        <div id="research-controls" class="inline research-controls" hidden>
+          <label>Record type<select id="research-category"></select></label>
+          <label>Sort by<select id="research-order"><option value="match">Best match</option><option value="published">Newest published</option></select></label>
+          <p id="research-visible-count" aria-live="polite"></p>
+        </div>
+        <div id="research-results"></div>
+        <details id="research-online" hidden>
+          <summary>Connected lookup</summary>
+          <form id="research-live" class="inline">
+            <label>Public terms to send<input name="public_topic" minlength="3" maxlength="180" required></label>
+            <label class="check-label"><input type="checkbox" name="confirm" required> Send only these public terms</label>
+            <button>Check public sources</button>
+          </form>
+        </details>
+        <details id="research-health">
+          <summary>Source status</summary>
+          <div id="research-health-list"></div>
+        </details>
+      </section>
+      <div id="workspace-inventory">
+        <p id="inventory-status" role="status"></p>
+        <button id="inventory-retry" type="button" hidden>Try again</button>
+        <div id="inventory-content" class="inventory-layout"></div>
+      </div>
+      <section aria-labelledby="cases-title">
+        <h1 id="cases-title">Cases</h1>
+        <form id="new-case" class="inline">
+          <label>Case title<input name="title" minlength="2" maxlength="160" required></label>
+          <button>Create case</button>
+        </form>
+        <ul id="cases" class="case-list"></ul>
+        <button id="more-cases" type="button" hidden>More cases</button>
+      </section>
+      <section id="detail" hidden>
+        <h2 id="case-title"></h2>
+        <form id="upload" class="inline">
+          <label>Evidence files<input name="files" type="file" multiple required></label>
+          <button>Ingest files</button>
+        </form>
+        <details id="memory-ingest">
+          <summary>Analyze a memory dump</summary>
+          <p>Supported files are Windows user-mode minidumps (.dmp or .mdmp). X-Eye analyzes a verified Vault copy and reports the process, modules, threads, exceptions, and memory-region details recorded in the dump.</p>
+          <form id="memory-upload" class="inline">
+            <label>Memory dump<input name="files" type="file" accept=".dmp,.mdmp" required></label>
+            <button>Ingest memory dump</button>
+          </form>
+        </details>
+        <div id="batch" hidden>
+          <h3>Batch progress</h3>
+          <progress id="batch-progress" max="100" value="0" aria-label="Files processed"></progress>
+          <ul id="batch-items"></ul>
+        </div>
+        <nav aria-label="Case view">
+          <button type="button" data-view="evidence" aria-pressed="true">Evidence</button>
+          <button type="button" data-view="artifacts" aria-pressed="false">Artifacts</button>
+          <button type="button" data-view="timeline" aria-pressed="false">Timeline</button>
+        </nav>
+        <div id="records" class="table-wrap"></div>
+        <button id="more-records" type="button" hidden>More results</button>
+        <section id="local-analysis" hidden aria-labelledby="local-analysis-title">
+          <p id="analysis-case-access" class="analysis-access" hidden></p>
+          <div id="analysis-tools">
+            <div class="analysis-workbench">
+              <div class="analysis-composer">
+                <div class="analysis-composer-head">
+                  <span class="analysis-emblem" aria-hidden="true">✧</span>
+                  <span class="analysis-local">On-device analysis</span>
+                </div>
+                <h2 id="local-analysis-title">Search case evidence</h2>
+                <p>Look for a name, phrase, or file in the evidence indexed for this case.</p>
+                <form id="ask-evidence">
+                  <label for="analysis-question" class="analysis-visually-hidden">Ask about this case</label>
+                  <div class="analysis-query">
+                    <input id="analysis-question" name="question" type="search" maxlength="500" required
+                      placeholder='Try: Find emails mentioning "invoice"' aria-describedby="analysis-query-help">
+                    <button id="ask-analysis" type="submit">Search evidence <span aria-hidden="true">↗</span></button>
+                  </div>
+                </form>
+                <div class="analysis-prompts" aria-label="Suggested searches">
+                  <span id="analysis-query-help">Start with</span>
+                  <button type="button" data-analysis-prompt="Find emails">Emails</button>
+                  <button type="button" data-analysis-prompt="Find messages">Messages</button>
+                  <button type="button" data-analysis-prompt="Find files">Files</button>
+                  <button type="button" data-analysis-prompt="Find memory findings">Memory dump</button>
+                </div>
+              </div>
+              <aside class="analysis-review" aria-labelledby="analysis-review-title">
+                <h3 id="analysis-review-title">Review the case</h3>
+                <button id="run-analysis" class="analysis-review-action" type="button">
+                  <span class="analysis-action-icon" aria-hidden="true">◈</span>
+                  <span><strong>Analyze evidence</strong><small>Surface findings with source excerpts.</small></span>
+                  <span class="analysis-action-arrow" aria-hidden="true">›</span>
+                </button>
+                <button id="run-summary" class="analysis-review-action" type="button">
+                  <span class="analysis-action-icon" aria-hidden="true">≡</span>
+                  <span><strong>Summarize case</strong><small>Read an overview of the indexed material.</small></span>
+                  <span class="analysis-action-arrow" aria-hidden="true">›</span>
+                </button>
+              </aside>
+            </div>
+            <div class="analysis-output">
+              <div class="analysis-output-head">
+                <h3>Results</h3>
+                <a id="analysis-report-link" href="#reports" hidden>Reports &amp; Exports <span aria-hidden="true">↗</span></a>
+              </div>
+              <div id="analysis-feedback" data-state="idle">
+                <span class="analysis-status-dot" aria-hidden="true"></span>
+                <p id="analysis-status" role="status"></p>
+                <span id="analysis-percent" aria-hidden="true" hidden></span>
+                <progress id="analysis-progress" max="100" value="0" aria-label="Analysis progress" hidden></progress>
+              </div>
+              <div id="analysis-results" aria-busy="false"></div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

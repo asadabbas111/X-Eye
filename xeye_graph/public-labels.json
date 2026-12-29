@@ -1,0 +1,36 @@
+{
+  "reviewed_at": "2026-12-16T12:00:00+05:00",
+  "label_policy": "Two sources in each group explicitly describe the same operation or named ecosystem. Across-group pairs are distinct-operation controls, not proof of unrelated individual actors. Text is an original summary of its own cited source.",
+  "splits": {
+    "train": {
+      "hive": [
+        ["DOJ disruption of Hive ransomware", "Federal investigators announced the disruption of Hive ransomware, obtained the group's decryption keys and helped victim organizations restore encrypted data.", "https://www.justice.gov/archives/opa/pr/us-department-justice-disrupts-hive-ransomware-variant", "2023-01-26"],
+        ["Remarks on the Hive ransomware disruption", "Justice Department remarks describe the Hive operation, FBI access to decryption keys and efforts to make those keys available to ransomware victims.", "https://www.justice.gov/archives/opa/speech/deputy-attorney-general-lisa-o-monaco-delivers-remarks-disruption-hive-ransomware-variant", "2023-01-26"]
+      ],
+      "qakbot": [
+        ["International Qakbot takedown", "The Justice Department describes a multinational operation to dismantle the Qakbot malware botnet that affected businesses and infrastructure.", "https://www.justice.gov/archives/opa/pr/qakbot-malware-disrupted-international-cyber-takedown", "2023-08-29"],
+        ["Europol annual report on Qakbot", "Europol reports its coordination support for the operation against the Qakbot malware network. Qakbot had targeted critical infrastructure and commercial organizations in several countries.", "https://www.europol.europa.eu/cms/sites/default/files/documents/Consolidated-Annual-Activity-Report-2023.PDF#page=27", "2024-06-01"]
+      ]
+    },
+    "validation": {
+      "lockbit": [
+        ["U.S. and U.K. disrupt LockBit ransomware", "Joint action against LockBit took control of web and server infrastructure that the ransomware organization used to operate and extort victims.", "https://www.justice.gov/archives/opa/pr/us-and-uk-disrupt-lockbit-ransomware-variant", "2024-02-20"],
+        ["LockBit administrator charged", "The Justice Department alleges that the accused operated LockBit ransomware and identifies the earlier joint UK and US disruption of its infrastructure.", "https://www.justice.gov/archives/opa/pr/us-charges-russian-national-developing-and-operating-lockbit-ransomware", "2024-05-07"]
+      ],
+      "revil": [
+        ["REvil member sentenced", "A member of the REvil ransomware group received a prison sentence over ransomware attacks targeting victims in the United States, including the Kaseya incident.", "https://www.justice.gov/archives/opa/pr/sodinokibirevil-affiliate-sentenced-role-700m-ransomware-scheme", "2024-05-01"],
+        ["DOJ enforcement summary of REvil sentencing", "The Justice Department's cybercrime enforcement review identifies the REvil prosecution and the sentencing of Yaroslav Vasinskyi in 2024.", "https://www.justice.gov/criminal-ccips/fact-sheet-ccips-enforcement-actions-combat-cybercrime", "2024-12-16"]
+      ]
+    },
+    "test": {
+      "alphv": [
+        ["ALPHV BlackCat operation disrupted", "The Justice Department announced a disruption of BlackCat ransomware, also called ALPHV, and assistance for organizations affected by encrypted data and extortion.", "https://www.justice.gov/archives/opa/pr/justice-department-disrupts-prolific-alphvblackcat-ransomware-variant", "2023-12-19"],
+        ["CISA advisory on ALPHV BlackCat", "The joint government advisory updates observations and indicators for ALPHV BlackCat ransomware. It describes encryption for impact (T1486) and provides defensive measures.", "https://www.cisa.gov/sites/default/files/2024-03/aa23-353a-stopransomware-alphv-blackcat-update_2.pdf", "2024-02-27"]
+      ],
+      "darkside": [
+        ["DOJ seizure following the Colonial Pipeline attack", "The Justice Department announced a Bitcoin seizure associated with proceeds from the DarkSide ransomware attack on Colonial Pipeline.", "https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside", "2021-06-07"],
+        ["CISA and FBI advisory on DarkSide", "The advisory describes DarkSide ransomware affecting a pipeline operator, along with steps for defenders to reduce ransomware risk.", "https://www.cisa.gov/sites/default/files/publications/AA21-131A_Darkside_Ransomware.pdf", "2021-05-11"]
+      ]
+    }
+  }
+}

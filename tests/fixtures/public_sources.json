@@ -1,0 +1,105 @@
+{
+  "robots": "User-agent: *\nAllow: /\n",
+  "kev": {
+    "title": "CISA Catalog of Known Exploited Vulnerabilities",
+    "vulnerabilities": [
+      {
+        "cveID": "CVE-2023-34362",
+        "vendorProject": "Progress Software",
+        "product": "MOVEit Transfer",
+        "vulnerabilityName": "MOVEit Transfer vulnerability",
+        "shortDescription": "The published catalog records CVE-2023-34362 for MOVEit Transfer.",
+        "dateAdded": "2023-06-02"
+      }
+    ]
+  },
+  "nvd": {
+    "vulnerabilities": [
+      {
+        "cve": {
+          "id": "CVE-2023-34362",
+          "published": "2023-06-02T12:00:00Z",
+          "lastModified": "2026-12-10T12:00:00Z",
+          "vulnStatus": "Analyzed",
+          "descriptions": [
+            {
+              "lang": "en",
+              "value": "An advisory concerns MOVEit Transfer and the CVE-2023-34362 identifier."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mitre": {
+    "objects": [
+      {
+        "type": "attack-pattern",
+        "name": "Phishing",
+        "description": "A technique involving deceptive communications.",
+        "modified": "2026-11-30T00:00:00Z",
+        "external_references": [
+          {
+            "source_name": "mitre-attack",
+            "external_id": "T1566",
+            "url": "https://attack.mitre.org/techniques/T1566/"
+          }
+        ]
+      }
+    ]
+  },
+  "misp": {
+    "values": [
+      {
+        "value": "Cl0p",
+        "uuid": "0f3dbcb4-e2db-4d00-afba-c4ce97aaaa22",
+        "description": "A group referenced in public cybercrime reporting.",
+        "meta": {
+          "synonyms": [
+            "Clop",
+            "TA505"
+          ]
+        }
+      }
+    ]
+  },
+  "wiki": {
+    "batchcomplete": true,
+    "query": {
+      "pages": [
+        {
+          "pageid": 1234,
+          "title": "WannaCry ransomware attack",
+          "extract": "A ransomware incident described in public reporting.",
+          "fullurl": "https://en.wikipedia.org/wiki/WannaCry_ransomware_attack",
+          "revisions": [
+            {
+              "revid": 112233
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "wikidata": {
+    "search": [
+      {
+        "id": "Q100001",
+        "label": "WannaCry",
+        "description": "ransomware attack",
+        "aliases": [
+          "WannaCrypt"
+        ]
+      },
+      {
+        "id": "Q100002",
+        "label": "Example",
+        "description": "painter and author"
+      }
+    ]
+  },
+  "rss": "<?xml version=\"1.0\"?><rss version=\"2.0\"><channel><item><title>MOVEit Transfer ransomware advisory CVE-2023-34362</title><link>https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a?utm_source=feed</link><pubDate>Fri, 09 Jun 2023 09:00:00 GMT</pubDate><description>Publisher contact person@example.net and IP 10.0.0.15. Restricted RSS body should not be persisted.</description></item></channel></rss>",
+  "atom": "<?xml version=\"1.0\"?><feed xmlns=\"http://www.w3.org/2005/Atom\"><entry><title>Ransomware case briefing</title><link rel=\"alternate\" href=\"https://cert.europa.eu/publications/security-advisories/2026-001/\"/><updated>2026-12-10T12:00:00Z</updated><summary>Public report summary.</summary></entry></feed>",
+  "report": "<!doctype html><html><head><link rel=\"canonical\" href=\"https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a\"/><meta name=\"description\" content=\"Public agency advisory.\"></head><body><main><h1>CL0P Ransomware and the MOVEit Transfer incident</h1><h2>Summary</h2><p>The public advisory reports a MOVEit Transfer incident connected to CVE-2023-34362. Contact analyst@example.net used 10.0.0.15.</p></main></body></html>",
+  "restricted_report": "<html><head><link rel=\"canonical\" href=\"https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-075a\"/></head><body><main><h1>TLP:AMBER Restricted ransomware report</h1><h2>Summary</h2><p>Restricted content.</p></main></body></html>"
+}

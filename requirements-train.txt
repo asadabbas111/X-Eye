@@ -1,0 +1,6 @@
+-r requirements-ai.txt
+torch>=2.7,<3
+transformers==4.53.3
+sentence-transformers==4.1.0
+onnx>=1.17,<2
+scikit-learn==1.6.1

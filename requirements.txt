@@ -1,0 +1,17 @@
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+python-multipart>=0.0.20,<1
+python-magic>=0.4.27,<1; sys_platform != "win32"
+python-magic-bin==0.4.14; sys_platform == "win32"
+pypdfium2>=4.30,<6
+Pillow>=11.2,<14
+python-docx>=1.2,<2
+extract-msg>=0.55,<1
+python-evtx>=0.8,<1
+defusedxml>=0.7.1,<1
+tldextract>=5.3,<6
+validators>=0.34,<1
+phonenumbers>=9,<10
+pycryptodome>=3.22,<4
+cryptography>=44,<52
+tzdata>=2025.2

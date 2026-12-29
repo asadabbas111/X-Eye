@@ -1,0 +1,38 @@
+{
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "logical_cpu_count": 8,
+    "python": "3.12.13"
+  },
+  "measurements": [
+    {
+      "target": 10000,
+      "backend": "postgresql",
+      "case_nodes": 1125,
+      "total_typed_nodes": 10014,
+      "adjacency_edges": 8889,
+      "build_s": 90.10419120000006,
+      "build_candidates": 38803,
+      "incremental_ms": 282.4826999999459,
+      "incremental_pairs": 76,
+      "query_p50_ms": 115.19945000009102,
+      "query_p95_ms": 206.58739999998943,
+      "analytics_ms": 330.7502000002387,
+      "path_ms": 144.03079999965485,
+      "seed": 451,
+      "planted_links": 519,
+      "detected": 519,
+      "false_links": 0,
+      "negative_pairs": 631731,
+      "false_link_rate": 0.0,
+      "browser": {
+        "first_paint_ms": 1838.839100000314,
+        "viewport_fps": 60.00171433469528,
+        "p95_frame_ms": 16.799999999999727,
+        "interactive_seconds": 3.4999,
+        "viewport_link_budget": 70,
+        "exports_and_drilldown": "passed"
+      }
+    }
+  ]
+}

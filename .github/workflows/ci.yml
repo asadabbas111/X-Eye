@@ -1,0 +1,45 @@
+name: X-Eye source and synthetic tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install native parser tools
+        run: sudo apt-get update && sudo apt-get install -y libmagic1 libseccomp2 tesseract-ocr tesseract-ocr-eng
+      - name: Install runtime and test dependencies
+        run: python -m pip install -r requirements-runtime.txt -r requirements-dev.txt
+      - name: Review tracked publication files
+        run: python deploy/release_check.py .
+      - name: Verify included model payloads
+        run: python -m xeye_ai verify-models
+      - name: Run synthetic regression tests
+        run: python -m pytest -q
+        env:
+          XEYE_RESEARCH_LIVE: '0'
+          XEYE_DEFAULT_TIMEZONE: UTC
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Linux parser toolchain
+        run: docker compose build
+      - name: Exercise fresh initialization
+        run: |
+          docker compose up -d
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8000/api/health; then break; fi
+            sleep 3
+          done
+          curl --fail http://127.0.0.1:8000/api/health
+          docker compose exec -T api python -m xeye_ai verify-models
+      - if: failure()
+        run: docker compose logs --tail=80 init api evidence ai graph index
+      - if: always()
+        run: docker compose stop

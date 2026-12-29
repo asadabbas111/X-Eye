@@ -1,0 +1,96 @@
+{
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "logical_cpu_count": 8,
+    "python": "3.12.13"
+  },
+  "measurements": [
+    {
+      "target": 100,
+      "backend": "sqlite",
+      "case_nodes": 13,
+      "total_typed_nodes": 116,
+      "adjacency_edges": 103,
+      "build_s": 0.16978770000014265,
+      "build_candidates": 10,
+      "incremental_ms": 31.834400000207097,
+      "incremental_pairs": 3,
+      "query_p50_ms": 6.6569499999786785,
+      "query_p95_ms": 8.281800000077055,
+      "analytics_ms": 25.636500000018714,
+      "path_ms": 7.983299999978044,
+      "seed": 451,
+      "planted_links": 6,
+      "detected": 6,
+      "false_links": 0,
+      "negative_pairs": 72,
+      "false_link_rate": 0.0,
+      "browser": {
+        "first_paint_ms": 1445.5355999998574,
+        "viewport_fps": 60.00000000000001,
+        "p95_frame_ms": 16.700000000000728,
+        "interactive_seconds": 3.4999999999999996,
+        "viewport_link_budget": 70,
+        "exports_and_drilldown": "passed"
+      }
+    },
+    {
+      "target": 1000,
+      "backend": "sqlite",
+      "case_nodes": 113,
+      "total_typed_nodes": 1008,
+      "adjacency_edges": 895,
+      "build_s": 1.8517714999998134,
+      "build_candidates": 1282,
+      "incremental_ms": 90.60559999988982,
+      "incremental_pairs": 41,
+      "query_p50_ms": 10.401750000028187,
+      "query_p95_ms": 14.68189999968672,
+      "analytics_ms": 35.607200000413286,
+      "path_ms": 14.546899999913876,
+      "seed": 451,
+      "planted_links": 52,
+      "detected": 52,
+      "false_links": 0,
+      "negative_pairs": 6276,
+      "false_link_rate": 0.0,
+      "browser": {
+        "first_paint_ms": 1518.0347000000438,
+        "viewport_fps": 60.003428767358145,
+        "p95_frame_ms": 16.799999999999272,
+        "interactive_seconds": 3.4997999999999996,
+        "viewport_link_budget": 70,
+        "exports_and_drilldown": "passed"
+      }
+    },
+    {
+      "target": 10000,
+      "backend": "sqlite",
+      "case_nodes": 1125,
+      "total_typed_nodes": 10014,
+      "adjacency_edges": 8889,
+      "build_s": 37.933021800000006,
+      "build_candidates": 38803,
+      "incremental_ms": 164.1482999998516,
+      "incremental_pairs": 76,
+      "query_p50_ms": 12.059549999776209,
+      "query_p95_ms": 14.399700000012672,
+      "analytics_ms": 201.6696000000593,
+      "path_ms": 53.19030000009661,
+      "seed": 451,
+      "planted_links": 519,
+      "detected": 519,
+      "false_links": 0,
+      "negative_pairs": 631731,
+      "false_link_rate": 0.0,
+      "browser": {
+        "first_paint_ms": 1609.5330000002832,
+        "viewport_fps": 60.00284373666998,
+        "p95_frame_ms": 16.799999999999727,
+        "interactive_seconds": 3.5165,
+        "viewport_link_budget": 70,
+        "exports_and_drilldown": "passed"
+      }
+    }
+  ]
+}

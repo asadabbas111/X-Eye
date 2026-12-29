@@ -1,0 +1,425 @@
+{
+  "models": {
+    "attack-mapper": {
+      "files": {
+        "attack/catalog.json": "ef2100d41f0598cc4ecb4da1e07e964c8eeee95a69aa8855ead196af61babef3",
+        "attack/config.json": "c98532761577d1aa534eb77ff56bfa8152343c7556f40f27e5504f886be27a66",
+        "attack/matrix.npz": "a12512180601c554144694d89ea6c30166f5f290dbcdaf8d2c2dad25d953d59f",
+        "encoder/model.onnx": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+        "encoder/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "licenses": [
+        "Apache-2.0 MiniLM",
+        "MITRE ATT&CK terms",
+        "CC0 X-Eye scenarios"
+      ],
+      "metrics": {
+        "catalog_size": 706,
+        "profile": "int8",
+        "test": {
+          "correct_emitted": 5,
+          "emitted": 8,
+          "out_of_scope": 3,
+          "out_of_scope_refused": 3,
+          "positive": 12,
+          "threshold": 0.6214592456817627,
+          "top1": 0.6666666666666666,
+          "top3": 0.75,
+          "top5": 0.8333333333333334
+        },
+        "training_pairs": 12,
+        "validation": {
+          "correct_emitted": 4,
+          "emitted": 5,
+          "out_of_scope": 3,
+          "out_of_scope_refused": 3,
+          "positive": 12,
+          "threshold": 0.6214592456817627,
+          "top1": 0.6666666666666666,
+          "top3": 0.8333333333333334,
+          "top5": 0.8333333333333334
+        }
+      },
+      "name": "attack-mapper",
+      "provenance": {
+        "annotated_mapping_sha": "4155a13ef7d122984d144f1871be63c5a0852e02ef4d226b1d0be8eddcb011bb",
+        "attack_snapshot": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+        "base": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+        "out_of_scope_sha": "cd3300da92c1f4d8d270c77766c1606ad6386ecf79b916a455c9f9b34c33a6a6",
+        "train_pairs_sha": "abc39d577759b7c39b03067f043a386eab12822b347771f587656a115511680c"
+      },
+      "trained_at": "2026-12-14T14:43:02.336699+00:00",
+      "training_data_sha256": "7f6228324934a032796b00a3a443bf351b3ebb0eb18c62b113640e0f749b15ad",
+      "version": "aedb2bb3b905caa67269"
+    },
+    "cyber-ner": {
+      "files": {
+        "ner/config.json": "6b46504e5079b152ab23475d02b4690dc7c349a043f7c5adf81bf06d8e9d2dcf",
+        "ner/model.onnx": "b009e81c340af72f15aaf954e84598a502d51634f29dff114e1b451191119224",
+        "ner/tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98"
+      },
+      "licenses": [
+        "Apache-2.0 DistilBERT",
+        "MIT CyNER",
+        "MITRE ATT&CK terms",
+        "CISA KEV CC0"
+      ],
+      "metrics": {
+        "epochs": 3,
+        "profile": "int8",
+        "rows": {
+          "test": 307,
+          "train": 644,
+          "validation": 203
+        },
+        "test": {
+          "entities": {
+            "ATTACK_TECHNIQUE": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "predicted": 4,
+              "recall": 0.0,
+              "support": 9
+            },
+            "LOCATION": {
+              "f1": 0.75,
+              "precision": 0.75,
+              "predicted": 4,
+              "recall": 0.75,
+              "support": 4
+            },
+            "MALWARE": {
+              "f1": 0.599483204134367,
+              "precision": 0.5858585858585859,
+              "predicted": 198,
+              "recall": 0.6137566137566137,
+              "support": 189
+            },
+            "ORG": {
+              "f1": 0.29714285714285715,
+              "precision": 0.3880597014925373,
+              "predicted": 67,
+              "recall": 0.24074074074074073,
+              "support": 108
+            },
+            "PERSON": {
+              "f1": 0.75,
+              "precision": 0.75,
+              "predicted": 4,
+              "recall": 0.75,
+              "support": 4
+            },
+            "THREAT_ACTOR": {
+              "f1": 0.16666666666666666,
+              "precision": 0.3333333333333333,
+              "predicted": 3,
+              "recall": 0.1111111111111111,
+              "support": 9
+            },
+            "TOOL": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "predicted": 13,
+              "recall": 0.0,
+              "support": 9
+            },
+            "VULNERABILITY": {
+              "f1": 0.5625,
+              "precision": 0.6428571428571429,
+              "predicted": 14,
+              "recall": 0.5,
+              "support": 18
+            }
+          },
+          "macro_f1": 0.39072409099298633,
+          "micro": {
+            "f1": 0.4809741248097412,
+            "precision": 0.5146579804560261,
+            "predicted": 307,
+            "recall": 0.4514285714285714,
+            "support": 350
+          }
+        },
+        "validation": {
+          "entities": {
+            "ATTACK_TECHNIQUE": {
+              "f1": 0.18181818181818182,
+              "precision": 0.25,
+              "predicted": 4,
+              "recall": 0.14285714285714285,
+              "support": 7
+            },
+            "LOCATION": {
+              "f1": 0.9090909090909091,
+              "precision": 1.0,
+              "predicted": 5,
+              "recall": 0.8333333333333334,
+              "support": 6
+            },
+            "MALWARE": {
+              "f1": 0.6307053941908713,
+              "precision": 0.6386554621848739,
+              "predicted": 119,
+              "recall": 0.6229508196721312,
+              "support": 122
+            },
+            "ORG": {
+              "f1": 0.43010752688172044,
+              "precision": 0.5263157894736842,
+              "predicted": 38,
+              "recall": 0.36363636363636365,
+              "support": 55
+            },
+            "PERSON": {
+              "f1": 0.7272727272727273,
+              "precision": 0.8,
+              "predicted": 5,
+              "recall": 0.6666666666666666,
+              "support": 6
+            },
+            "THREAT_ACTOR": {
+              "f1": 0.14285714285714285,
+              "precision": 0.14285714285714285,
+              "predicted": 7,
+              "recall": 0.14285714285714285,
+              "support": 7
+            },
+            "TOOL": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "predicted": 8,
+              "recall": 0.0,
+              "support": 7
+            },
+            "VULNERABILITY": {
+              "f1": 0.8,
+              "precision": 0.8888888888888888,
+              "predicted": 9,
+              "recall": 0.7272727272727273,
+              "support": 11
+            }
+          },
+          "macro_f1": 0.4777314852639441,
+          "micro": {
+            "f1": 0.5528846153846154,
+            "precision": 0.5897435897435898,
+            "predicted": 195,
+            "recall": 0.5203619909502263,
+            "support": 221
+          }
+        }
+      },
+      "name": "cyber-ner",
+      "provenance": {
+        "cyner_rows": {
+          "test": 250,
+          "train": 420,
+          "validation": 150
+        },
+        "sets_sha256": {
+          "test": "757907505e1c9e0b64874588d1f24239bfeabe7b148b6fa1570bee996157ab33",
+          "train": "23acbe7fcd29eade589ff9d5b46415a9ced4a6d406bb34c5a95f984eae2e5cc5",
+          "validation": "e8a1bb4f66b2b31c07d7795839fd54c98b7e25a9bf59e55d041e5f3b664e50b5"
+        },
+        "sources": {
+          "attack\\enterprise-attack.json": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+          "cyner\\test.txt": "547b6c97c77bfe0edf974ee3ab60a2614f51327416a74bd995c14f131620ef1d",
+          "cyner\\train.txt": "256b0f6dbc72eb99a8df5a95625319e567cbcef52636a6d698ebf3c762a20cbb",
+          "cyner\\valid.txt": "5a023f25929c0174531712714e3b08c2716f144977e293d9c31292759075f601",
+          "distilbert\\model.safetensors": "5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063",
+          "kev\\known_exploited_vulnerabilities.json": "efe803f6ad8c0da7e5989c87c658b3ebc656f59d9b9bbc47e84506ddfc232c22"
+        }
+      },
+      "trained_at": "2026-12-14T14:40:22.288250+00:00",
+      "training_data_sha256": "53a2afd934d7a097241867c631a6c0ce752cbfa07e23865419241b429f258e05",
+      "version": "1b3a4b0ff7335d0e08b7"
+    },
+    "evidence-rag": {
+      "files": {
+        "encoder/model.onnx": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+        "encoder/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+        "rag/model.json": "c343132e80d934dc149259d11fda293379c8c90051cdc74447aa62f04311e542"
+      },
+      "licenses": [
+        "Apache-2.0 MiniLM",
+        "CC0 X-Eye scenarios"
+      ],
+      "metrics": {
+        "profile": "int8",
+        "test": {
+          "accuracy": 0.6666666666666666,
+          "answer_exact_source_accuracy": 0.3333333333333333,
+          "answered": 2,
+          "citation_coverage": 1.0,
+          "correct_answers": 2,
+          "f1": 0.5,
+          "n": 12,
+          "positive": 6,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "refusal_accuracy": 1.0
+        },
+        "train_pairs": 32,
+        "validation": {
+          "accuracy": 0.875,
+          "answer_exact_source_accuracy": 0.75,
+          "answered": 3,
+          "citation_coverage": 1.0,
+          "correct_answers": 3,
+          "f1": 0.8571428571428571,
+          "n": 8,
+          "positive": 4,
+          "precision": 1.0,
+          "recall": 0.75,
+          "refusal_accuracy": 1.0
+        }
+      },
+      "name": "evidence-rag",
+      "provenance": {
+        "base": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+        "labels": "78e9072e3433eb30b937d4f6fa956ca34d5c4e166c473e00050760321f844939",
+        "train_sha": "c60ab7b8f8922f0a9f37c91d7fe54efb4b363d8c7b946534e0ac1f44e1e85a5c"
+      },
+      "trained_at": "2026-12-14T14:48:38.108383+00:00",
+      "training_data_sha256": "2d53684f13839e13c39da44b0de93ed2dab73cef83143fa085d360bf58459f99",
+      "version": "2fd76bdf0cba6b3c97ea"
+    },
+    "evidence-triage": {
+      "files": {
+        "triage/model.json": "f2e5421f0fa4de18cee5600c247fa93462330cfb49f5fcc3aec7f211f64227bf"
+      },
+      "licenses": [
+        "CISA KEV CC0",
+        "CC0 X-Eye scenarios"
+      ],
+      "metrics": {
+        "feedback_rows": 0,
+        "mean_abs_shap": {
+          "anomaly": 0.8323969597915466,
+          "attack_link": 0.4329165907368396,
+          "entity_count": 0.6648568119708003,
+          "has_time": 0.022052116382553964,
+          "indicator": 0.8858929234307914,
+          "log_frequency": 0.1487565891249292,
+          "rarity": 0.44547988743665007,
+          "threat_feed": 0.8519665063212934
+        },
+        "test": {
+          "accuracy": 0.8851851851851852,
+          "average_precision": 0.9421908783271461,
+          "f1": 0.8680851063829788,
+          "n": 270,
+          "positive": 117,
+          "precision": 0.864406779661017,
+          "recall": 0.8717948717948718
+        },
+        "train": 648,
+        "validation": {
+          "accuracy": 0.8819444444444444,
+          "average_precision": 0.9054730738066883,
+          "f1": 0.8247422680412371,
+          "n": 144,
+          "positive": 49,
+          "precision": 0.8333333333333334,
+          "recall": 0.8163265306122449
+        }
+      },
+      "name": "evidence-triage",
+      "provenance": {
+        "kev_snapshot": "efe803f6ad8c0da7e5989c87c658b3ebc656f59d9b9bbc47e84506ddfc232c22",
+        "logistic_seed": 23,
+        "test_sha": "bd7e682708c84bb5659407a2225c4b59abd26d34b861c207c5a898f8e6e92309",
+        "train_sha": "9207ec45c301c5ebaaffb8dc9ee3501eb68df9caeba01b4cc80ab5702e6ea9a9",
+        "validation_sha": "aab6ca3477e7ff166e507e5ee962f9fc24489f73bd1ac448bc1d57e0049aaca2"
+      },
+      "trained_at": "2026-12-14T14:36:22.011447+00:00",
+      "training_data_sha256": "dd053d8e7a1cdfab48c4c8385ee5b0127ec47d629687706e9a443dc65b2b4efd",
+      "version": "b277144fc0170a64863b"
+    },
+    "extractive-summary": {
+      "files": {
+        "summary/model.json": "79c65a60eb76b0bef95cfb663200703aa8ee72c0b0ec4cd3396b44f864aeb995"
+      },
+      "licenses": [
+        "CC0 X-Eye scenarios"
+      ],
+      "metrics": {
+        "test": {
+          "accuracy": 1.0,
+          "citation_coverage": 1.0,
+          "exact_source_support": 4,
+          "f1": 1.0,
+          "n": 7,
+          "positive": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "sentences_selected": 4
+        },
+        "train": 13,
+        "validation": {
+          "accuracy": 1.0,
+          "citation_coverage": 1.0,
+          "exact_source_support": 2,
+          "f1": 1.0,
+          "n": 4,
+          "positive": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "sentences_selected": 2
+        }
+      },
+      "name": "extractive-summary",
+      "provenance": {
+        "scenarios": "cc5f5abe6d12cd004498b7983b9c17bf7fb99eeab89f3b776a2d22701ad38e6d",
+        "train_sha": "a40bc5f47071e101ad4f432ef5dad2252ae68660ece1f2089d3aeec1cf3aedd5"
+      },
+      "trained_at": "2026-12-14T14:36:22.743118+00:00",
+      "training_data_sha256": "4db67223bcea8bc36f72dda47952c52897d08281456fc87bb9470f4dc78baaeb",
+      "version": "0b9d51f9ad27bacd97fa"
+    },
+    "log-anomaly": {
+      "files": {
+        "anomaly/model.json": "14240461267f89ecde261d24bd3b305c0f143a9c17e815a89f75619dbc1ad865"
+      },
+      "licenses": [
+        "Loghub research and academic use"
+      ],
+      "metrics": {
+        "test": {
+          "accuracy": 0.89,
+          "average_precision": 0.3994731294497645,
+          "f1": 0.3125,
+          "n": 400,
+          "positive": 24,
+          "precision": 0.25,
+          "recall": 0.4166666666666667
+        },
+        "threshold": 0.8047189227758331,
+        "train_block": 1200,
+        "train_normals": 1103,
+        "validation": {
+          "accuracy": 0.8775,
+          "average_precision": 0.18961247749468946,
+          "f1": 0.2898550724637681,
+          "n": 400,
+          "positive": 22,
+          "precision": 0.2127659574468085,
+          "recall": 0.45454545454545453
+        }
+      },
+      "name": "log-anomaly",
+      "provenance": {
+        "BGL_2k_sha": "2a819ea540909db682005c9cf948387a40729b5c2e9f19d430e29ce704825496",
+        "cut_points": [
+          1200,
+          1600
+        ],
+        "selection": "chronological, positives excluded during fit"
+      },
+      "trained_at": "2026-12-14T14:36:22.695585+00:00",
+      "training_data_sha256": "5d0b94f54e429b9361304d71ef78713c6372b1ec3484551494bcc606661bf319",
+      "version": "186d578c86cbd1311fad"
+    }
+  },
+  "schema": 1
+}

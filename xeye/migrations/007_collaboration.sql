@@ -1,0 +1,18 @@
+CREATE TABLE user_security(user_id TEXT PRIMARY KEY REFERENCES users(id), role TEXT NOT NULL DEFAULT 'Analyst' CHECK(role IN ('Admin','Lead Investigator','Analyst','Viewer')), totp_secret TEXT, totp_enabled INTEGER NOT NULL DEFAULT 0, last_step INTEGER NOT NULL DEFAULT -1);
+INSERT INTO user_security(user_id,role) SELECT id,CASE WHEN admin=1 THEN 'Admin' ELSE 'Analyst' END FROM users;
+CREATE TABLE local_secrets(name TEXT PRIMARY KEY,value TEXT NOT NULL);
+CREATE TABLE case_details(case_id TEXT PRIMARY KEY REFERENCES cases(id),status TEXT NOT NULL DEFAULT 'open',priority TEXT NOT NULL DEFAULT 'normal',assignee TEXT REFERENCES users(id),tags TEXT NOT NULL DEFAULT '[]',version INTEGER NOT NULL DEFAULT 1);
+INSERT INTO case_details(case_id) SELECT id FROM cases;
+CREATE TRIGGER case_details_insert AFTER INSERT ON cases BEGIN INSERT INTO case_details(case_id) VALUES(new.id); END;
+CREATE TABLE case_notes(id TEXT PRIMARY KEY,case_id TEXT NOT NULL REFERENCES cases(id),author TEXT NOT NULL REFERENCES users(id),body TEXT NOT NULL,created_at TEXT NOT NULL);
+CREATE TABLE case_lineage(id TEXT PRIMARY KEY,source_case TEXT NOT NULL REFERENCES cases(id),target_case TEXT NOT NULL REFERENCES cases(id),source_evidence TEXT NOT NULL REFERENCES evidence(id),target_evidence TEXT NOT NULL REFERENCES evidence(id),operation TEXT NOT NULL,at TEXT NOT NULL);
+CREATE TABLE notifications(id TEXT PRIMARY KEY,case_id TEXT NOT NULL REFERENCES cases(id),reference TEXT NOT NULL,message TEXT NOT NULL,created_at TEXT NOT NULL,UNIQUE(case_id,reference));
+CREATE TABLE notification_reads(notification_id TEXT NOT NULL REFERENCES notifications(id),user_id TEXT NOT NULL REFERENCES users(id),PRIMARY KEY(notification_id,user_id));
+CREATE TABLE report_signoffs(id TEXT PRIMARY KEY,case_id TEXT NOT NULL REFERENCES cases(id),snapshot_sha256 TEXT NOT NULL,actor TEXT NOT NULL REFERENCES users(id),statement TEXT NOT NULL,created_at TEXT NOT NULL);
+CREATE TABLE package_imports(digest TEXT NOT NULL,actor TEXT NOT NULL REFERENCES users(id),case_id TEXT NOT NULL REFERENCES cases(id),status TEXT NOT NULL,PRIMARY KEY(digest,actor));
+CREATE TRIGGER notes_immutable BEFORE UPDATE ON case_notes BEGIN SELECT RAISE(ABORT,'append-only notes'); END;
+CREATE TRIGGER lineage_immutable BEFORE UPDATE ON case_lineage BEGIN SELECT RAISE(ABORT,'append-only provenance'); END;
+CREATE TRIGGER signoffs_immutable BEFORE UPDATE ON report_signoffs BEGIN SELECT RAISE(ABORT,'append-only signoff'); END;
+CREATE TRIGGER notes_no_delete BEFORE DELETE ON case_notes BEGIN SELECT RAISE(ABORT,'append-only notes'); END;
+CREATE TRIGGER lineage_no_delete BEFORE DELETE ON case_lineage BEGIN SELECT RAISE(ABORT,'append-only provenance'); END;
+CREATE TRIGGER signoffs_no_delete BEFORE DELETE ON report_signoffs BEGIN SELECT RAISE(ABORT,'append-only signoff'); END;
