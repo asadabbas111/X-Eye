@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .config import Settings
 from .models import Artifact, EvidenceError, RetryableError
-from .parser_limits import linux_block_network, linux_restrict_files
+from .parser_limits import linux_block_network, linux_restrict_files, linux_uid_tasks
 
 MAX_RESULT_BYTES = 48 * 1024 * 1024
 
@@ -61,7 +61,7 @@ def _limits(max_file: int = 128 * 1024 * 1024, timeout: int = 180) -> None:
         resource.setrlimit(resource.RLIMIT_AS, (768 * 1024 * 1024, 768 * 1024 * 1024))
         resource.setrlimit(resource.RLIMIT_FSIZE, (max_file, max_file))
         resource.setrlimit(resource.RLIMIT_NOFILE, (128, 128))
-        process_limit = 32 + int(os.getenv("XEYE_PARSER_UID_TASKS", "0"))
+        process_limit = 32 + linux_uid_tasks()
         _, hard_limit = resource.getrlimit(resource.RLIMIT_NPROC)
         if hard_limit != resource.RLIM_INFINITY:
             process_limit = min(process_limit, hard_limit)

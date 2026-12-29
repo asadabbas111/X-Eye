@@ -15,6 +15,35 @@ from typing import Iterator
 MEMORY_LIMIT = 768 * 1024 * 1024
 
 
+def linux_uid_tasks(proc: Path = Path('/proc'), uid: int | None = None) -> int:
+    """Count existing real-UID threads before setting a per-UID process limit.
+
+    RLIMIT_NPROC counts the user's existing threads, not just parser children.
+    Keep the parser's extra allowance bounded without blocking OCR because
+    unrelated processes already consume the first 32 slots.
+    """
+    if uid is None:
+        if not hasattr(os, 'getuid'):
+            return 0
+        uid = os.getuid()
+    total = 0
+    try:
+        entries = tuple(proc.iterdir())
+    except OSError:
+        return 0
+    for entry in entries:
+        if not entry.name.isdecimal():
+            continue
+        try:
+            fields = dict(line.split(':', 1) for line in
+                          (entry / 'status').read_text().splitlines() if ':' in line)
+            if int(fields['Uid'].split()[0]) == uid:
+                total += max(1, int(fields.get('Threads', '1').strip()))
+        except (OSError, ValueError, KeyError, IndexError):
+            continue
+    return total
+
+
 def linux_restrict_files(
     scratch: Path, local_inputs: tuple[Path, ...] = (), runtime_dirs: tuple[Path, ...] = (),
 ) -> None:
